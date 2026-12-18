@@ -57,11 +57,11 @@
       "title": "Columns to normalise and validate",
       "type": "array",
       "description": "Name the columns you care about. Unnamed columns are passed through unchanged.",
-      "editor": "json",
+      "editor": "schemaBased",
       "items": {
         "type": "object",
         "properties": {
-          "name": { "type": "string", "title": "Column name (after header normalisation)", "description": "Cleaned header name, e.g. email for a column titled 'E-mail'." },
+          "name": { "type": "string", "title": "Column name (after header normalisation)", "description": "Cleaned header name, e.g. email for a column titled 'E-mail'.", "editor": "textfield" },
           "type": {
             "type": "string",
             "title": "Type",
@@ -71,7 +71,7 @@
           "required": { "type": "boolean", "title": "Required", "description": "When true, a row with an empty value in this column goes to the errors dataset." },
           "min": { "type": "number", "title": "Minimum (numbers)", "description": "Smallest accepted value for number columns." },
           "max": { "type": "number", "title": "Maximum (numbers)", "description": "Largest accepted value for number columns." },
-          "pattern": { "type": "string", "title": "Regex the value must match", "description": "JavaScript regular expression the value must match, for example ^KR." }
+          "pattern": { "type": "string", "title": "Regex the value must match", "description": "JavaScript regular expression the value must match, for example ^KR.", "editor": "textfield" }
         },
         "required": ["name", "type"]
       },
