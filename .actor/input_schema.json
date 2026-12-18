@@ -61,16 +61,17 @@
       "items": {
         "type": "object",
         "properties": {
-          "name": { "type": "string", "title": "Column name (after header normalisation)" },
+          "name": { "type": "string", "title": "Column name (after header normalisation)", "description": "Cleaned header name, e.g. email for a column titled 'E-mail'." },
           "type": {
             "type": "string",
             "title": "Type",
+            "description": "What kind of value this column should hold. Values are normalised to this type, then checked.",
             "enum": ["string", "email", "phone", "url", "number", "boolean", "date"]
           },
-          "required": { "type": "boolean", "title": "Required" },
-          "min": { "type": "number", "title": "Minimum (numbers)" },
-          "max": { "type": "number", "title": "Maximum (numbers)" },
-          "pattern": { "type": "string", "title": "Regex the value must match" }
+          "required": { "type": "boolean", "title": "Required", "description": "When true, a row with an empty value in this column goes to the errors dataset." },
+          "min": { "type": "number", "title": "Minimum (numbers)", "description": "Smallest accepted value for number columns." },
+          "max": { "type": "number", "title": "Maximum (numbers)", "description": "Largest accepted value for number columns." },
+          "pattern": { "type": "string", "title": "Regex the value must match", "description": "JavaScript regular expression the value must match, for example ^KR." }
         },
         "required": ["name", "type"]
       },
@@ -82,6 +83,7 @@
     "limits": {
       "title": "Limits",
       "type": "object",
+      "description": "Stop with an error when the file has more data rows than allowed.",
       "editor": "json",
       "default": { "maxRows": 100000 }
     }

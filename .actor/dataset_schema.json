@@ -1,9 +1,15 @@
 {
   "actorSpecification": 1,
   "fields": {
-    "email": {
-      "type": "string",
-      "description": "The email address after normalisation (lower-case, mailto: removed)."
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "email": {
+        "type": "string",
+        "title": "Email",
+        "description": "The email address after normalisation (lower-case, mailto: removed).",
+        "example": "jane@example.com"
+      }
     }
   },
   "views": {
@@ -15,7 +21,7 @@
       "display": {
         "component": "table",
         "properties": {
-          "columns": ["email"]
+          "email": { "label": "Email", "format": "text" }
         }
       }
     }
