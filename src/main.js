@@ -10,7 +10,7 @@
  * It never crawls or scrapes a third-party site: the input is data the customer owns
  * or is allowed to use.
  */
-import { Actor } from 'apify';
+import { Actor, log } from 'apify';
 import { parseCsv, toCsv, cleanRows, normalizeColumns, profile } from './cleaner.js';
 
 const MAX_ROWS = 500000;
@@ -30,7 +30,6 @@ const {
 } = input;
 
 const maxRows = Math.min(Number(limits.maxRows) || MAX_ROWS, MAX_ROWS);
-const log = Actor.log;
 
 /** Load the CSV text from the chosen source. */
 async function loadText() {
