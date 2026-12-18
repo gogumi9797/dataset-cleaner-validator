@@ -1,0 +1,24 @@
+{
+  "actorSpecification": 1,
+  "name": "dataset-cleaner-validator",
+  "title": "Dataset Cleaner & Validator",
+  "description": "Clean, normalise, de-duplicate and validate a CSV you own. Get clean rows, an errors dataset and a column-by-column summary. No scraping, no third-party data.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "project-empty"
+  },
+  "dockerfile": "Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 1800,
+    "memoryMbytes": 512
+  },
+  "categories": ["DATA_EXTRACTION", "BUSINESS"]
+}

@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "email": {
+      "type": "string",
+      "description": "The email address after normalisation (lower-case, mailto: removed)."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Cleaned rows",
+      "transformation": {
+        "fields": ["email"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "columns": ["email"]
+        }
+      }
+    }
+  }
+}

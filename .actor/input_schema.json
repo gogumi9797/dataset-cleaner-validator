@@ -1,0 +1,90 @@
+{
+  "title": "Dataset Cleaner & Validator input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "inputSource": {
+      "title": "Where is the CSV?",
+      "type": "string",
+      "description": "A public link, a file saved in this run's key-value store, or pasted text.",
+      "enum": ["url", "keyValueStore", "raw"],
+      "enumTitles": ["A public URL", "A key-value store record", "Paste the text"],
+      "default": "url",
+      "editor": "select"
+    },
+    "inputUrl": {
+      "title": "CSV URL",
+      "type": "string",
+      "description": "Direct link to a .csv or .txt file. Google Sheets: File → Share → Publish to web → CSV.",
+      "editor": "textfield",
+      "example": "https://example.com/orders-export.csv"
+    },
+    "inputKey": {
+      "title": "Key-value store record name",
+      "type": "string",
+      "description": "The record that holds the CSV text, or a JSON array of objects.",
+      "default": "INPUT",
+      "editor": "textfield"
+    },
+    "rawCsv": {
+      "title": "Pasted CSV",
+      "type": "string",
+      "description": "Paste the CSV here, including the header row.",
+      "editor": "textarea"
+    },
+    "delimiter": {
+      "title": "Delimiter",
+      "type": "string",
+      "description": "Usually a comma. Use ; for many European exports and \\t for tab-separated files.",
+      "default": ",",
+      "editor": "textfield"
+    },
+    "clean": {
+      "title": "Cleaning options",
+      "type": "object",
+      "description": "What to do before validation.",
+      "editor": "json",
+      "default": {
+        "trim": true,
+        "collapseWhitespace": true,
+        "dropEmptyRows": true,
+        "dedupeBy": [],
+        "keep": "first",
+        "nullValues": ["", "n/a", "na", "null", "none", "-", "nil"]
+      }
+    },
+    "columns": {
+      "title": "Columns to normalise and validate",
+      "type": "array",
+      "description": "Name the columns you care about. Unnamed columns are passed through unchanged.",
+      "editor": "json",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "title": "Column name (after header normalisation)" },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "enum": ["string", "email", "phone", "url", "number", "boolean", "date"]
+          },
+          "required": { "type": "boolean", "title": "Required" },
+          "min": { "type": "number", "title": "Minimum (numbers)" },
+          "max": { "type": "number", "title": "Maximum (numbers)" },
+          "pattern": { "type": "string", "title": "Regex the value must match" }
+        },
+        "required": ["name", "type"]
+      },
+      "default": [
+        { "name": "email", "type": "email", "required": true },
+        { "name": "phone", "type": "phone", "required": false }
+      ]
+    },
+    "limits": {
+      "title": "Limits",
+      "type": "object",
+      "editor": "json",
+      "default": { "maxRows": 100000 }
+    }
+  },
+  "required": ["inputSource"]
+}

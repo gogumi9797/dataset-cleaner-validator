@@ -1,0 +1,21 @@
+{
+  "name": "dataset-cleaner-validator",
+  "version": "1.0.0",
+  "description": "Clean, normalise, de-duplicate and validate a CSV the customer supplies. Outputs clean rows, error rows and a run summary.",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  },
+  "devDependencies": {},
+  "author": "",
+  "license": "MIT",
+  "private": true
+}
