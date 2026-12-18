@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify-projects.github.io/actor-json-schemas/output.json?v=0.3",
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Dataset Cleaner & Validator",
+  "description": "Valid rows in the default dataset, a run summary in the key-value store record SUMMARY, and rows that failed validation in the named dataset errors (run Storage tab).",
+  "properties": {
+    "cleanRows": {
+      "type": "string",
+      "title": "Clean rows",
+      "description": "Valid rows after cleaning and normalisation; one item per CSV row.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Row and cell counts, per-column profile and the first problems, stored as the key-value record SUMMARY.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

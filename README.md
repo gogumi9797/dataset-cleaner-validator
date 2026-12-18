@@ -97,9 +97,9 @@ It does **not** crawl or scrape any website. The input is data you own or are li
 
 (Indicative — `cells.normalized` holds a count, not a word.)
 
-## Pricing suggestion
+## Pricing
 
-Pay per result: **$1.00 per 1,000 valid rows**, first 100 rows free. A 5,000-row list costs about $5 to clean and takes under a minute; the same work at a freelancer's hourly rate is a $40–80 job. Rows with problems are not charged.
+Pay per event: **$1.00 per 1,000 valid rows** ($0.001 per row written to the default dataset). A 5,000-row list costs about $5 to clean and takes under a minute; the same work at a freelancer's hourly rate is a $40–80 job. Rows that fail validation go to the `errors` dataset and are not charged. A start event costs $0.00005 (one event per GB of memory, at least one per run), and platform usage costs are included in the price.
 
 ## Limits, stated plainly
 
